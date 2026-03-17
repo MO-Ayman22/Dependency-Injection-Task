@@ -22,12 +22,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.hilt.navigation.compose.hiltViewModel
 import com.example.products_app.ProductRow
 import com.example.products_app.R
+import org.koin.androidx.compose.koinViewModel
 
 @Composable
-fun FavProductsScreen( viewModel: FavProductsViewModel = hiltViewModel()) {
+fun FavProductsScreen( viewModel: FavProductsViewModel = koinViewModel()) {
     viewModel.getProducts()
     val dataState = viewModel.products.observeAsState()
     val messageState = viewModel.message.observeAsState()
